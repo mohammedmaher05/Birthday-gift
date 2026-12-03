@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Birthday Surprise 🎂</title>
+<style>
+:root{--bg1:#ff9a9e;--bg2:#a18cd1;--card:rgba(255,255,255,.92);--ink:#3b2a4d;--accent:#ff4f8b;--accent2:#7b5cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Georgia,"Trebuchet MS",serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+#card{background:var(--card);border-radius:24px;padding:28px 22px;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative;z-index:2}
+h1{font-size:2rem;margin:.2em 0;color:var(--accent)}
+h2{margin:.2em 0 .6em}
+p{line-height:1.5}
+.big{font-size:3.5rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 26px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:1.05rem;box-shadow:0 6px 16px rgba(123,92,255,.4)}
+button:active{transform:scale(.96)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.tile{width:46px;height:52px;border-radius:12px;background:#fff;border:2px solid var(--accent2);color:var(--ink);font-size:1.5rem;box-shadow:none;padding:0}
+.tile.used{opacity:.25;pointer-events:none}
+.slots .tile{background:#f3edff;border-style:dashed;display:inline-flex;align-items:center;justify-content:center}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.mc{aspect-ratio:1;border-radius:14px;font-size:2rem;background:var(--accent2);color:transparent;padding:0;display:flex;align-items:center;justify-content:center}
+.mc.open,.mc.done{background:#fff;color:inherit;border:2px solid var(--accent2)}
+.mc.done{background:#e9ffe9;border-color:#4caf50}
+.candles{display:flex;justify-content:center;gap:14px;margin:20px 0;flex-wrap:wrap}
+.candle{width:44px;height:90px;padding:0;background:none;box-shadow:none;position:relative;color:var(--ink)}
+.candle .stick{position:absolute;bottom:0;left:10px;width:24px;height:60px;border-radius:6px;background:repeating-linear-gradient(45deg,#ff8fb1 0 8px,#fff 8px 16px);border:1px solid #d96b94}
+.candle .flame{position:absolute;top:2px;left:12px;font-size:1.4rem;opacity:0;transition:.3s}
+.candle.lit .flame{opacity:1}
+.candle .n{position:absolute;bottom:18px;left:0;right:0;font-weight:bold;font-size:1rem;color:#7a2a50}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#d9cfee}
+.dots i.on{background:var(--accent)}
+.hidden{display:none!important}
+#music{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:5;padding:8px 14px;font-size:.9rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1;width:100%;height:100%}
+.msg{background:#fff4f8;border-radius:16px;padding:14px;margin:14px 0;font-style:italic}
+.hint{font-size:.85rem;opacity:.7}
+.meme{border-radius:16px;padding:14px 10px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;margin:12px 0;overflow:hidden}
+.mt{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;color:#fff;font-size:1.5rem;line-height:1.1;letter-spacing:1px;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;min-height:1.1em}
+.mcat{font-size:6rem}
+.row{display:flex;gap:8px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.row input{flex:1;min-width:120px;padding:10px;border-radius:12px;border:2px solid var(--accent2);font:inherit}
+.gift{font-size:6rem;animation:wig 1s infinite;display:inline-block;background:none;box-shadow:none;padding:0}
+@keyframes wig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hugbox{position:relative;height:130px;overflow:hidden;margin:10px 0}
+.hc{position:absolute;top:20px;font-size:5rem;transition:left 1.2s ease,right 1.2s ease}
+#hl{left:0}#hr{right:0}
+.joined #hl{left:calc(50% - 70px)}.joined #hr{right:calc(50% - 70px)}
+.heart{position:absolute;bottom:0;font-size:1.6rem;animation:fl 2s forwards}
+@keyframes fl{to{transform:translateY(-140px);opacity:0}}
+@keyframes pu{50%{transform:scale(1.2)}}
+.cake{margin:34px auto 10px;width:260px}
+.cc{display:flex;justify-content:center;gap:12px}
+.cd{width:12px;height:34px;border-radius:3px;background:repeating-linear-gradient(45deg,#7b5cff 0 6px,#fff 6px 12px);position:relative;cursor:pointer;margin-top:26px}
+.fl{position:absolute;top:-24px;left:-3px;font-size:1.2rem;transition:opacity .4s;animation:fk .4s infinite alternate}
+@keyframes fk{to{transform:scale(1.15) rotate(4deg)}}
+.cd.out .fl{opacity:0;animation:none}
+.t1{width:150px;height:44px;margin:0 auto;background:linear-gradient(#ff8fb1,#ff6f9c);border-radius:10px 10px 0 0}
+.t2{width:220px;height:62px;margin:0 auto;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/22px 22px,linear-gradient(#ffd6e5,#ffb3cc);border-radius:10px 10px 0 0}
+.pl{width:260px;height:12px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.shout{font-family:Impact,"Arial Black",sans-serif;font-size:2.1rem;color:var(--accent);margin:10px 0;animation:pop .8s ease-out}
+.shout small{font-size:1.5rem;color:var(--accent2)}
+.nm{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--accent2);font:inherit;font-size:1.1rem;text-align:center;margin:4px 0 16px}
+.sign{margin:16px 0;padding:16px 10px;border-radius:18px;background:linear-gradient(135deg,#fff0f6,#f3edff);border:2px dashed var(--accent)}
+.sg{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2rem;color:var(--accent);margin:6px 0}
+.by{font-size:1rem;letter-spacing:4px;color:var(--accent2);font-weight:bold;text-transform:uppercase}
+.sp{letter-spacing:6px;animation:tw 1.6s infinite alternate}
+@keyframes tw{to{opacity:.45;transform:scale(1.08)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<button id="music" class="hidden" aria-label="Toggle music">🎵 On</button>
+
+<div id="card">
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div id="stage"></div>
+</div>
+
+<script>
+/* ============ CUSTOMIZE HERE ============ */
+const CONFIG = {
+  name: "Ifra",                         // ← change the name
+  message: "Wishing you a day full of laughter, love and cake. You deserve all the happiness in the world!", // ← your message
+  signLine: "I know you care",
+  from: "Maher",                // ← your sign-off
+  scrambleWord: "BIRTHDAY",                  // ← puzzle 1 word (letters only)
+  musicSrc: "",                              // ← paste your own song: a data: URI string. Leave empty to use the built-in Happy Birthday tune
+  emojis: ["🎂","🎁","🎈","🎉","🍰","🌟"],     // ← memory game pictures
+  shout: "Happy Birthday!",                 // ← what gets shouted when the candles go out
+  candles: 5,                                // ← number of candles on the cake
+  hugMessage: "Sending you the biggest, warmest hug in the world. Happy birthday! 🤗💖", // ← message shown with the virtual hug
+  memes: [                                   // ← cat meme templates: cat emoji, background colors, top & bottom text
+    { cat: "🙀", bg: ["#ffd166","#ef476f"], top: "When someone says", bottom: "There’s cake" },
+    { cat: "😾", bg: ["#8ecae6","#355070"], top: "Me waiting for", bottom: "my birthday present" },
+    { cat: "😼", bg: ["#b5e48c","#168aad"], top: "Me at 12:00 AM", bottom: "It’s my birthday now" },
+    { cat: "😻", bg: ["#ffafcc","#a2d2ff"], top: "Everyone singing", bottom: "just for me" }
+  ]
+};
+/* ======================================== */
+
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), dots = [...document.querySelectorAll("#dots i")];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const setDots = n => dots.forEach((d, i) => d.classList.toggle("on", i < n));
+
+/* ---------- Music ---------- */
+let audioEl = null, ctx = null, musicOn = true, loopTimer = null;
+function playSynth() {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  const C = 261.63, f = n => C * Math.pow(2, n / 12);
+  // [semitone, beats]
+  const song = [[7,.75],[7,.25],[9,1],[7,1],[12,1],[11,2],[7,.75],[7,.25],[9,1],[7,1],[14,1],[12,2],
+    [7,.75],[7,.25],[19,1],[16,1],[12,1],[11,1],[9,1],[17,.75],[17,.25],[16,1],[12,1],[14,1],[12,2]];
+  const beat = .5; let t = ctx.currentTime + .1;
+  song.forEach(([n, b]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = f(n);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .03);
+    g.gain.exponentialRampToValueAtTime(.001, t + b * beat * .95);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + b * beat);
+    t += b * beat;
+  });
+  loopTimer = setTimeout(() => musicOn && playSynth(), (t - ctx.currentTime + 1.5) * 1000);
+}
+function startMusic() {
+  musicOn = true;
+  if (CONFIG.musicSrc) {
+    audioEl = audioEl || Object.assign(new Audio(CONFIG.musicSrc), { loop: true });
+    audioEl.play().catch(() => {});
+  } else playSynth();
+  $("#music").textContent = "🎵 On";
+}
+function stopMusic() {
+  musicOn = false; clearTimeout(loopTimer);
+  if (audioEl) audioEl.pause();
+  if (ctx) { ctx.close(); ctx = null; }
+  $("#music").textContent = "🔇 Off";
+}
+$("#music").onclick = () => musicOn ? stopMusic() : startMusic();
+
+/* ---------- Confetti ---------- */
+const cv = $("#fx"), c2 = cv.getContext("2d"); let bits = [], raf = null;
+function sizeCv() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", sizeCv); sizeCv();
+function confetti(n = 160) {
+  const cols = ["#ff4f8b","#7b5cff","#ffd166","#06d6a0","#4cc9f0","#fff"];
+  for (let i = 0; i < n; i++) bits.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: Math.random() * 4 - 2, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: Math.random() * .3 - .15, c: cols[i % cols.length] });
+  if (!raf) loop();
+}
+function loop() {
+  c2.clearRect(0, 0, cv.width, cv.height);
+  bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.r += b.vr; c2.save(); c2.translate(b.x, b.y); c2.rotate(b.r); c2.fillStyle = b.c; c2.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * .6); c2.restore(); });
+  bits = bits.filter(b => b.y < cv.height + 30);
+  raf = bits.length ? requestAnimationFrame(loop) : null;
+}
+
+/* ---------- Stages ---------- */
+function signoff() {
+  return `<div class="sign"><div class="sp">✨🌸💖🌸✨</div><div class="sg">${CONFIG.signLine} 💝</div><div class="by">By ${CONFIG.from}</div><div class="sp">🌷🎀💫🎀🌷</div></div>`;
+}
+
+function intro() {
+  setDots(0);
+  stage.innerHTML = `<div class="big">🎁</div><h1>A surprise awaits…</h1>
+  <p>Solve 3 little puzzles to unlock your birthday surprise!</p>
+  <p><b>Enter your name</b></p><input id="nm" class="nm" placeholder="Enter your name" maxlength="24" autocomplete="off">
+  <button id="go">Let’s begin ✨</button><p class="hint">Turn your sound on 🔊</p>`;
+  const begin = () => {
+    const v = $("#nm").value.replace(/[<>&"]/g, "").trim();
+    if (v) CONFIG.name = v;
+    $("#music").classList.remove("hidden"); startMusic(); puzzle1();
+  };
+  $("#go").onclick = begin;
+  $("#nm").onkeydown = e => { if (e.key === "Enter") begin(); };
+}
+
+function puzzle1() {
+  setDots(1);
+  const word = CONFIG.scrambleWord.toUpperCase(); let pos = 0;
+  let order = shuffle([...word].map((ch, i) => ({ ch, i })));
+  if (word.length > 1 && order.every((o, k) => o.i === k)) order = order.reverse();
+  stage.innerHTML = `<h2>Puzzle 1: Unscramble</h2><p>Tap the letters in the right order to spell the secret word.</p>
+  <div class="tiles slots" id="slots">${[...word].map(() => `<span class="tile"></span>`).join("")}</div>
+  <div class="tiles" id="pool">${order.map(o => `<button class="tile" data-i="${o.i}">${o.ch}</button>`).join("")}</div>`;
+  const slots = [...document.querySelectorAll("#slots .tile")];
+  document.querySelectorAll("#pool .tile").forEach(b => b.onclick = () => {
+    if (word[pos] === b.textContent) {
+      slots[pos++].textContent = b.textContent; b.classList.add("used");
+      if (pos === word.length) { confetti(60); setTimeout(puzzle2, 900); }
+    } else { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); }
+  });
+}
+
+function puzzle2() {
+  setDots(2);
+  const cards = shuffle([...CONFIG.emojis, ...CONFIG.emojis]); let open = [], found = 0, lock = false;
+  stage.innerHTML = `<h2>Puzzle 2: Memory Match</h2><p>Find all the matching pairs.</p>
+  <div class="grid">${cards.map((e, i) => `<button class="mc" data-i="${i}">${e}</button>`).join("")}</div>`;
+  const btns = [...document.querySelectorAll(".mc")];
+  btns.forEach((b, i) => b.onclick = () => {
+    if (lock || b.classList.contains("open") || b.classList.contains("done")) return;
+    b.classList.add("open"); open.push(i);
+    if (open.length === 2) {
+      const [a, c] = open; lock = true;
+      if (cards[a] === cards[c]) {
+        btns[a].classList.replace("open", "done"); btns[c].classList.replace("open", "done");
+        open = []; lock = false;
+        if (++found === CONFIG.emojis.length) { confetti(60); setTimeout(puzzle3, 900); }
+      } else setTimeout(() => { btns[a].classList.remove("open"); btns[c].classList.remove("open"); open = []; lock = false; }, 750);
+    }
+  });
+}
+
+function puzzle3() {
+  setDots(3);
+  let next = 1; const N = 5;
+  stage.innerHTML = `<h2>Puzzle 3: Light the Candles</h2><p>Light them in order, from 1 to ${N}.</p>
+  <div class="candles">${shuffle([...Array(N).keys()].map(k => k + 1)).map(n => `<button class="candle" data-n="${n}"><span class="flame">🔥</span><span class="stick"></span><span class="n">${n}</span></button>`).join("")}</div>`;
+  document.querySelectorAll(".candle").forEach(b => b.onclick = () => {
+    if (b.classList.contains("lit")) return;
+    if (+b.dataset.n === next) {
+      b.classList.add("lit");
+      if (++next > N) setTimeout(memes, 900);
+    } else { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); }
+  });
+}
+
+function puzzle4Surprise() {
+  setDots(4);
+  stage.innerHTML = `<div class="big">🎂</div><h2>All puzzles solved!</h2><p>Make a wish, then…</p>
+  <button id="reveal">Reveal your surprise 🎉</button>`;
+  $("#reveal").onclick = finale;
+}
+
+function finale() {
+  confetti(260); setTimeout(() => confetti(160), 1200);
+  stage.innerHTML = `<div class="big">🎉🎂🎈</div>
+  <h1>Happy Birthday,<br>${CONFIG.name}!</h1>
+  <div class="msg">${CONFIG.message}</div>
+  ${signoff()}
+  <button id="again">More confetti 🎊</button>
+  <p><button id="pres">Open your present 🎁</button></p>`;
+  $("#again").onclick = () => confetti(220);
+  $("#pres").onclick = present;
+}
+
+function memes() {
+  let k = 0; const M = CONFIG.memes;
+  stage.innerHTML = `<h2>Bonus: Cat Meme Time 😹</h2><p>Flip through the templates, or type your own captions!</p>
+  <div class="meme" id="meme"><div class="mt" id="mt"></div><div class="mcat" id="mcat"></div><div class="mt" id="mb"></div></div>
+  <div class="row"><button id="pv">◀</button><button id="nx">▶</button></div>
+  <div class="row"><input id="ti" placeholder="Top text"><input id="bi" placeholder="Bottom text"></div>
+  <button id="cont">Continue 🎁</button>`;
+  const draw = () => {
+    const m = M[k];
+    $("#meme").style.background = `linear-gradient(135deg,${m.bg[0]},${m.bg[1]})`;
+    $("#mcat").textContent = m.cat; $("#mt").textContent = m.top; $("#mb").textContent = m.bottom;
+    $("#ti").value = m.top; $("#bi").value = m.bottom;
+  };
+  $("#pv").onclick = () => { k = (k + M.length - 1) % M.length; draw(); };
+  $("#nx").onclick = () => { k = (k + 1) % M.length; draw(); };
+  $("#ti").oninput = e => { M[k].top = e.target.value; $("#mt").textContent = e.target.value; };
+  $("#bi").oninput = e => { M[k].bottom = e.target.value; $("#mb").textContent = e.target.value; };
+  $("#cont").onclick = puzzle4Surprise;
+  draw();
+}
+
+function present() {
+  stage.innerHTML = `<h2>One last thing…</h2><p>A present just for you. Tap it!</p><button class="gift" id="gift" aria-label="Open present">🎁</button>`;
+  $("#gift").onclick = () => { confetti(120); hug(); };
+}
+
+function hug() {
+  stage.innerHTML = `<h2>Inside your present…</h2><p>…is a big warm hug 🤗</p>
+  <div class="hugbox" id="hb"><span class="hc" id="hl">🐱</span><span class="hc" id="hr" style="transform:scaleX(-1)">🐱</span></div>
+  <button id="hg">Send the hug 🤗</button>`;
+  $("#hg").onclick = () => {
+    const hb = $("#hb"); hb.classList.add("joined"); $("#hg").classList.add("hidden");
+    setTimeout(() => {
+      hb.classList.remove("joined");
+      hb.innerHTML = `<span class="hc" style="left:calc(50% - 45px);animation:pu 1s infinite">🫂</span>`;
+      for (let i = 0; i < 14; i++) setTimeout(() => {
+        const h = document.createElement("span"); h.className = "heart"; h.textContent = ["💖","💗","💕"][i % 3];
+        h.style.left = Math.random() * 90 + "%"; hb.appendChild(h);
+      }, i * 150);
+      confetti(140);
+      stage.insertAdjacentHTML("beforeend", `<div class="msg">${CONFIG.hugMessage}</div><p><button id="again2">Hug again 💞</button></p><p><button id="cakebtn">One more thing: your cake 🎂</button></p>`);
+      $("#again2").onclick = hug;
+      $("#cakebtn").onclick = cake;
+    }, 1300);
+  };
+}
+
+function cake() {
+  const N = CONFIG.candles; let out = 0, stream = null, ac = null, rafId = 0, resume = false;
+  stage.innerHTML = `<h2>Make a wish 🌠</h2><p id="cp">Blow out the candles! Use your mic 🎤 or tap the button.</p>
+  <div class="cake"><div class="cc">${Array.from({ length: N }, () => `<div class="cd"><span class="fl">🔥</span></div>`).join("")}</div><div class="t1"></div><div class="t2"></div><div class="pl"></div></div>
+  <div class="row" id="cb"><button id="mic">🎤 Blow with mic</button><button id="bl">💨 Tap to blow</button></div>
+  <div id="shout" class="shout hidden"></div>`;
+  const cds = [...document.querySelectorAll(".cd")];
+  const stopMic = () => {
+    cancelAnimationFrame(rafId);
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    if (ac) { ac.close(); ac = null; }
+  };
+  const done = () => {
+    stopMic(); $("#cb").classList.add("hidden"); $("#cp").textContent = "Your wish is on its way ✨";
+    const s = $("#shout"); s.innerHTML = `🎉 ${CONFIG.shout}<br><small>${CONFIG.name}!</small> 🎉`; s.classList.remove("hidden");
+    confetti(300); setTimeout(() => confetti(200), 900);
+    try { const u = new SpeechSynthesisUtterance(`${CONFIG.shout} ${CONFIG.name}!`); u.rate = .95; u.pitch = 1.3; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    if (resume) startMusic();
+    stage.insertAdjacentHTML("beforeend", `${signoff()}<p><button id="relight">Light them again 🔥</button></p>`);
+    $("#relight").onclick = cake;
+  };
+  const snuff = cd => { if (cd.classList.contains("out")) return; cd.classList.add("out"); if (++out === N) done(); };
+  cds.forEach(c => c.onclick = () => snuff(c));
+  $("#bl").onclick = () => cds.forEach((c, i) => setTimeout(() => snuff(c), i * 180));
+  $("#mic").onclick = async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      resume = musicOn; stopMusicKeepStream();
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an);
+      const buf = new Uint8Array(an.fftSize); let loud = 0;
+      $("#cp").textContent = "Go on, blow into your mic! 💨";
+      const tick = () => {
+        an.getByteTimeDomainData(buf); let sum = 0;
+        for (const v of buf) { const d = (v - 128) / 128; sum += d * d; }
+        if (Math.sqrt(sum / buf.length) > .12) { if (++loud % 8 === 0) { const n = cds.find(c => !c.classList.contains("out")); if (n) snuff(n); } } else loud = 0;
+        if (stream) rafId = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch (e) { $("#cp").textContent = "Mic isn’t available here, so tap the button to blow 💨"; }
+  };
+  function stopMusicKeepStream() { stopMusic(); }
+}
+
+intro();
+</script>
+</body>
+</html>
